@@ -9,6 +9,7 @@
       content="HealthCore is an outpatient healthcare network with 12 clinics across the US and UK. Same-day appointments, extended hours and bilingual care."
     />
     <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
@@ -133,28 +134,45 @@
           </ul>
         </nav>
 
-        <!-- Navigation: mobile (native <details>, no JavaScript needed) -->
-        <details class="relative md:hidden">
-          <summary
-            class="flex cursor-pointer list-none items-center rounded-md p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-teal-700 [&::-webkit-details-marker]:hidden"
-            aria-label="Open navigation menu"
-          >
-            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </summary>
-          <nav
-            aria-label="Main (mobile)"
-            class="absolute right-0 mt-2 w-48 rounded-lg border border-slate-200 bg-white py-2 shadow-lg"
-          >
-            <ul class="text-sm font-medium text-slate-700">
-              <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#home">Home</a></li>
-              <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#services">Services</a></li>
-              <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#locations">Locations</a></li>
-              <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#contact">Contact</a></li>
-            </ul>
-          </nav>
-        </details>
+        <div class="flex items-center gap-2">
+          <!-- Language toggle: Spanish is not available yet (English-only milestone) -->
+          <div role="group" aria-label="Language" class="flex items-center gap-1 text-sm font-medium">
+            <span aria-current="true" class="rounded px-1.5 py-0.5 font-semibold text-teal-800">EN</span>
+            <span aria-hidden="true" class="text-slate-400">|</span>
+            <button
+              type="button"
+              disabled
+              aria-label="Spanish, coming soon"
+              title="Spanish version coming soon"
+              class="cursor-not-allowed rounded px-1.5 py-0.5 text-slate-500"
+            >
+              ES
+            </button>
+          </div>
+
+          <!-- Navigation: mobile (native <details>, no JavaScript needed) -->
+          <details class="relative md:hidden">
+            <summary
+              class="flex cursor-pointer list-none items-center rounded-md p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-teal-700 [&::-webkit-details-marker]:hidden"
+              aria-label="Open navigation menu"
+            >
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </summary>
+            <nav
+              aria-label="Main (mobile)"
+              class="absolute right-0 mt-2 w-48 rounded-lg border border-slate-200 bg-white py-2 shadow-lg"
+            >
+              <ul class="text-sm font-medium text-slate-700">
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#home">Home</a></li>
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#services">Services</a></li>
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#locations">Locations</a></li>
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="#contact">Contact</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
       </div>
     </header>
 
