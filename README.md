@@ -30,6 +30,18 @@ This repository is the **starter template** for transversal projects. You will w
 
 ---
 
+## Run locally
+
+Milestone 1 (public website) is static HTML served from the repository root. Run this from the root, locally or in Codespaces:
+
+```bash
+npx http-server . -p 3000 -a 0.0.0.0
+```
+
+Then open `http://localhost:3000` (landing page) and `http://localhost:3000/application.html` (enquiry form). In Codespaces, set port 3000 to **Public** in the Ports tab to get a shareable URL.
+
+---
+
 ## How to think about this monorepo
 
 You are building **one company** across many milestones and projects. Each top-level folder has a **single responsibility** — like a real engineering team repo.
