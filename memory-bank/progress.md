@@ -31,13 +31,12 @@ La infraestructura de agentes ya estaba en `main` (PR #2). En esta rama se revis
 - Hallazgos de `/code-review` sobre el PR #3 corregidos en `fix/agent-infra-review` (2026-12-02): el flujo previo al commit cubre `validation.js`, `*.js`, `*.css` y `assets/`; los comandos de `commit-flow-check` salen de la tabla a bloques de código con `|` sin escapar (en macOS `\|` no coincidía con nada); criterios 4, 7 y 8 corregidos; los globs de las reglas listan archivos concretos en vez de `/*.html`. Los comandos se probaron con 55 casos (55 pasan).
 
 ## Siguiente
-- Etapa 3 (Entrega), tarjeta T3.1: subir la rama, abrir el PR a `main` con la URL pública de Codespaces y la captura de Lighthouse/PageSpeed, merge tras aprobación y enviar la URL del repo en la plataforma.
+- Hito 1 entregado (2026-12-02): el sitio está en `main`, la URL pública de Codespaces y las capturas de Lighthouse están en la descripción del PR #4 y la URL del repo se envió en la plataforma (60/60). Siguiente hito: pendiente del enunciado.
 
 ## Decisiones
 - 2026-10-22: la landing vive en la raíz como excepción documentada, porque el enunciado del Hito 1 lo exige (ver `techContext.md`). Todo frontend público nuevo va en `uis/website/`.
 - 2026-10-22: el briefing pide EN+ES; por decisión del desarrollador esta tarea es solo en inglés y el español no se implementa.
 
 ## Pendiente
-- Publicar la URL pública de Codespaces y medir con PageSpeed (tarjeta T3.1).
-- Abrir el PR de la rama a `main` con URL pública y captura de Lighthouse/PageSpeed en la descripción.
+- Si el Codespace se apaga, la URL pública deja de responder: reiniciarlo mientras dure la evaluación.
 - Sin lector de pantalla real: la estructura ARIA del formulario está verificada en el DOM, no por audio.

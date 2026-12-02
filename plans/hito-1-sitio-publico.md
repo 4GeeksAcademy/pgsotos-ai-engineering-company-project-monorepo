@@ -1,7 +1,7 @@
 # Hito 1 — Sitio web público de HealthCore
 
 Fuente: enunciado del Hito 1 ("Lo que Necesitas Hacer", "Lo que Evaluaremos") y `BRIEFING.md`.
-Última actualización: 2026-12-01.
+Última actualización: 2026-12-02.
 Rama: `feat/application-form` (parte de `feat/landing-page`). Reglas del tablero: skill global `kanban-plan`.
 
 ## Stage 1 — Landing Page
@@ -57,8 +57,8 @@ Output: rama publicada, PR a `main` con URL pública de Codespaces y captura de 
 Commit: pending
 
 ### To do
-- [ ] T3.1 Entrega (sección "Cómo Entregar"): push de la rama; exponer el puerto 3000 como Public en Codespaces y medir con PageSpeed; PR a `main` (sin push directo) con la URL pública y la captura de Lighthouse/PageSpeed ≥ 80 en la descripción; tras aprobar, merge a `main`; enviar en la plataforma la URL del repo (`https://github.com/4GeeksAcademy/pgsotos-ai-engineering-company-project-monorepo`), que muestra `main` — acción del desarrollador — `index.html`, `application.html`, `validation.js` y `BRIEFING.md` sin modificar presentes en `main`
 
 ### Doing
 
 ### Done
+- [x] T3.1 Entrega (sección "Cómo Entregar"): push de la rama; exponer el puerto 3000 como Public en Codespaces y medir con PageSpeed; PR a `main` (sin push directo) con la URL pública y la captura de Lighthouse/PageSpeed ≥ 80 en la descripción; tras aprobar, merge a `main`; enviar en la plataforma la URL del repo (`https://github.com/4GeeksAcademy/pgsotos-ai-engineering-company-project-monorepo`), que muestra `main` — Entrega completa: rama `feat/application-form` publicada y PR #4 a `main` con merge `fab22d1` (más los PR #5 y #6 con las correcciones de la revisión, `6777053` y `eeeacfb`, sin push directo a `main`); URL pública de Codespaces `https://super-duper-telegram-7wjjx4wvv42wprv-3000.app.github.dev/` (puerto 3000 en Public, HTTP 200 sin sesión, archivos idénticos a `main` por sha256); Lighthouse sobre esa URL con la cabecera que salta el aviso del túnel: landing 90 y formulario 93 de rendimiento, ambos ≥ 80 (PageSpeed Insights no sirve: mide el aviso de GitHub); descripción del PR #4 con la URL, las puntuaciones y las 2 capturas adjuntas (responden 200); `index.html`, `application.html`, `validation.js` y `BRIEFING.md` sin modificar presentes en `main`; plataforma en 60/60 y URL del repo enviada por el desarrollador
