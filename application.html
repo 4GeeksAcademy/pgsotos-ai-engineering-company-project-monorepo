@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient enquiry form | HealthCore</title>
+    <meta
+      name="description"
+      content="Send HealthCore your enquiry. Our front desk team will call you back to confirm your appointment details."
+    />
+    <meta name="theme-color" content="#0f766e" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body id="top" class="bg-white font-sans text-slate-800 antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-teal-800 focus:shadow-lg"
+    >
+      Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a
+          href="index.html"
+          class="flex items-center gap-2 rounded-md text-xl font-bold text-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
+          aria-label="HealthCore, go to home page"
+        >
+          <svg
+            class="h-7 w-7 text-teal-700"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />
+          </svg>
+          HealthCore
+        </a>
+
+        <!-- Navigation: tablet and desktop -->
+        <nav aria-label="Main" class="hidden md:block">
+          <ul class="flex items-center gap-8 text-sm font-medium text-slate-700">
+            <li><a class="rounded hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href="index.html">Home</a></li>
+            <li><a class="rounded hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href="index.html#services">Services</a></li>
+            <li><a class="rounded hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href="index.html#locations">Locations</a></li>
+            <li><a class="rounded hover:text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700" href="index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- Language toggle: Spanish is not available yet (English-only milestone) -->
+          <div role="group" aria-label="Language" class="flex items-center gap-1 text-sm font-medium">
+            <span aria-current="true" class="rounded px-1.5 py-0.5 font-semibold text-teal-800">EN</span>
+            <span aria-hidden="true" class="text-slate-500">|</span>
+            <button
+              type="button"
+              disabled
+              aria-label="Spanish, coming soon"
+              title="Spanish version coming soon"
+              class="cursor-not-allowed rounded px-1.5 py-0.5 text-slate-500"
+            >
+              ES
+            </button>
+          </div>
+
+          <!-- Navigation: mobile (native <details>, no JavaScript needed) -->
+          <details class="relative md:hidden">
+            <summary
+              class="flex cursor-pointer list-none items-center rounded-md p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-teal-700 [&::-webkit-details-marker]:hidden"
+              aria-label="Open navigation menu"
+            >
+              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </summary>
+            <nav
+              aria-label="Main (mobile)"
+              class="absolute right-0 mt-2 w-48 rounded-lg border border-slate-200 bg-white py-2 shadow-lg"
+            >
+              <ul class="text-sm font-medium text-slate-700">
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="index.html">Home</a></li>
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="index.html#services">Services</a></li>
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="index.html#locations">Locations</a></li>
+                <li><a class="block px-4 py-2 hover:bg-slate-50 hover:text-teal-700" href="index.html#contact">Contact</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section aria-labelledby="form-title" class="bg-sky-50">
+        <div class="mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
+          <h1
+            id="form-title"
+            class="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+          >
+            Patient enquiry form
+          </h1>
+          <p class="mt-4 text-lg leading-relaxed text-slate-600">
+            Tell us about you and the care you are looking for. This is an enquiry, not a
+            booking: a member of our front desk team will contact you to confirm your
+            appointment details.
+          </p>
+
+          <p role="note" class="mt-6 rounded-lg border border-sky-200 bg-white p-4 text-sm text-slate-700">
+            Are you a healthcare provider or organisation looking to partner with HealthCore? Contact our operations team at
+            <a class="font-medium text-teal-800 underline hover:text-teal-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700" href="mailto:partnerships@healthcore.com">partnerships@healthcore.com</a>
+          </p>
+
+          <div id="form-success" role="status" tabindex="-1" hidden class="mt-8 rounded-xl border border-green-700 bg-green-50 p-6 text-green-900">
+            <h2 class="text-xl font-bold">Thank you for reaching out to HealthCore.</h2>
+            <p class="mt-3">We have received your enquiry. A member of our front desk team will contact you within 1 business day to confirm your appointment details and answer any questions.</p>
+            <p class="mt-3">If you need urgent assistance, please call your preferred clinic directly using the numbers listed on our website.</p>
+            <p class="mt-3">We look forward to caring for you.</p>
+          </div>
+
+          <!-- Controls (T2.2) in fieldsets (T2.3), options (T2.4). Conditional fields live in validation.js (T2.5). Styles, notes and buttons (T2.6). Next cards: validation rules (T2.7 to T2.12) -->
+          <form id="enquiry-form" novalidate aria-labelledby="form-title" class="mt-8">
+            <p class="text-sm text-slate-600">Fields marked <span aria-hidden="true" class="text-red-700">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+            <div id="form-summary" role="alert" tabindex="-1" class="mt-6 rounded-lg border border-red-700 bg-red-50 p-4 text-sm text-red-900 empty:hidden"></div>
+            <div class="mt-6 space-y-8">
+              <fieldset class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+                <legend class="px-2 text-lg font-semibold text-slate-900">Your details</legend>
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label for="first_name" class="block text-sm font-medium text-slate-800">First name<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <input type="text" id="first_name" name="first_name" required autocomplete="given-name" minlength="2" maxlength="50" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="first_name-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="last_name" class="block text-sm font-medium text-slate-800">Last name<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <input type="text" id="last_name" name="last_name" required autocomplete="family-name" minlength="2" maxlength="50" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="last_name-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="date_of_birth" class="block text-sm font-medium text-slate-800">Date of birth<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" required autocomplete="bday" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="date_of_birth-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="email" class="block text-sm font-medium text-slate-800">Email address<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <input type="email" id="email" name="email" required autocomplete="email" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="email-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-sm font-medium text-slate-800">Phone number<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+1 305 555 0191" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="phone-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="preferred_language" class="block text-sm font-medium text-slate-800">Preferred language<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <select id="preferred_language" name="preferred_language" required class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50">
+                      <option value="">Select an option</option>
+                      <option value="English">English</option>
+                      <option value="Spanish">Spanish</option>
+                    </select>
+                    <p id="preferred_language-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+                <legend class="px-2 text-lg font-semibold text-slate-900">Your appointment</legend>
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <label for="preferred_clinic" class="block text-sm font-medium text-slate-800">Preferred clinic<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <select id="preferred_clinic" name="preferred_clinic" required class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50">
+                      <option value="">Select an option</option>
+                      <option value="HealthCore Austin Central">HealthCore Austin Central</option>
+                      <option value="HealthCore Austin North">HealthCore Austin North</option>
+                      <option value="HealthCore San Antonio">HealthCore San Antonio</option>
+                      <option value="HealthCore Miami">HealthCore Miami</option>
+                      <option value="HealthCore Orlando">HealthCore Orlando</option>
+                      <option value="HealthCore Atlanta">HealthCore Atlanta</option>
+                    </select>
+                    <p id="preferred_clinic-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="preferred_date" class="block text-sm font-medium text-slate-800">Preferred date<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <input type="date" id="preferred_date" name="preferred_date" required class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="preferred_date-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="preferred_time" class="block text-sm font-medium text-slate-800">Preferred time of day<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <select id="preferred_time" name="preferred_time" required class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50">
+                      <option value="">Select an option</option>
+                      <option value="Morning (7am–12pm)">Morning (7am–12pm)</option>
+                      <option value="Afternoon (12pm–5pm)">Afternoon (12pm–5pm)</option>
+                      <option value="Evening (5pm–8pm)">Evening (5pm–8pm)</option>
+                    </select>
+                    <p id="preferred_time-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                    <p id="preferred_time-warning" role="status" class="mt-2 rounded-md border border-amber-700 bg-amber-50 px-3 py-2 text-sm text-amber-950 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <label for="service_type" class="block text-sm font-medium text-slate-800">Service needed<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <select id="service_type" name="service_type" required class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50">
+                      <option value="">Select an option</option>
+                      <option value="Primary Care">Primary Care</option>
+                      <option value="Chronic Disease Management">Chronic Disease Management</option>
+                      <option value="Specialist Consultation">Specialist Consultation</option>
+                      <option value="Preventive Health">Preventive Health</option>
+                      <option value="Women&#x27;s Health">Women's Health</option>
+                      <option value="Paediatric Care">Paediatric Care</option>
+                      <option value="Mental Health">Mental Health</option>
+                    </select>
+                    <p id="service_type-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div>
+                    <fieldset>
+                      <legend class="block text-sm font-medium text-slate-800">Is this your first visit to HealthCore?<span aria-hidden="true" class="text-red-700"> *</span></legend>
+                      <div class="mt-2 flex gap-6">
+                      <div class="flex items-center gap-2">
+                        <input type="radio" id="new_patient_yes" name="new_patient" value="Yes" required aria-controls="patient-id-field" class="h-5 w-5 border-slate-300 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-red-700" />
+                        <label for="new_patient_yes" class="text-sm text-slate-800">Yes</label>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <input type="radio" id="new_patient_no" name="new_patient" value="No" required aria-controls="patient-id-field" class="h-5 w-5 border-slate-300 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-red-700" />
+                        <label for="new_patient_no" class="text-sm text-slate-800">No</label>
+                      </div>
+                      </div>
+                      <p id="new_patient-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                    </fieldset>
+                  </div>
+                  <div id="patient-id-field" hidden>
+                    <label for="patient_id" class="block text-sm font-medium text-slate-800">Patient ID (optional)</label>
+                    <input type="text" id="patient_id" name="patient_id" placeholder="HC-A3F291" maxlength="9" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="patient_id-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+                <legend class="px-2 text-lg font-semibold text-slate-900">Health insurance</legend>
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <fieldset>
+                      <legend class="block text-sm font-medium text-slate-800">Do you have health insurance?<span aria-hidden="true" class="text-red-700"> *</span></legend>
+                      <div class="mt-2 flex gap-6">
+                      <div class="flex items-center gap-2">
+                        <input type="radio" id="has_insurance_yes" name="has_insurance" value="Yes" required aria-controls="insurance-provider-field insurance-member-id-field" class="h-5 w-5 border-slate-300 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-red-700" />
+                        <label for="has_insurance_yes" class="text-sm text-slate-800">Yes</label>
+                      </div>
+                      <div class="flex items-center gap-2">
+                        <input type="radio" id="has_insurance_no" name="has_insurance" value="No" required aria-controls="insurance-provider-field insurance-member-id-field" class="h-5 w-5 border-slate-300 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-red-700" />
+                        <label for="has_insurance_no" class="text-sm text-slate-800">No</label>
+                      </div>
+                      </div>
+                      <p id="has_insurance-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                    </fieldset>
+                  </div>
+                  <div id="insurance-provider-field" hidden>
+                    <label for="insurance_provider" class="block text-sm font-medium text-slate-800">Insurance provider<span data-required-mark aria-hidden="true" class="text-red-700" hidden> *</span></label>
+                    <input type="text" id="insurance_provider" name="insurance_provider" maxlength="100" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="insurance_provider-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div id="insurance-member-id-field" hidden>
+                    <label for="insurance_member_id" class="block text-sm font-medium text-slate-800">Member ID<span data-required-mark aria-hidden="true" class="text-red-700" hidden> *</span></label>
+                    <input type="text" id="insurance_member_id" name="insurance_member_id" minlength="6" maxlength="20" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50" />
+                    <p id="insurance_member_id-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
+                <legend class="px-2 text-lg font-semibold text-slate-900">Your concern and consent</legend>
+                <div class="grid gap-6 sm:grid-cols-2">
+                  <div class="sm:col-span-2">
+                    <label for="health_concern" class="block text-sm font-medium text-slate-800">Brief description of your health concern<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    <textarea id="health_concern" name="health_concern" required rows="5" maxlength="500" aria-describedby="health_concern-counter" class="mt-1 block min-h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-slate-900 shadow-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-700 aria-invalid:border-red-700 aria-invalid:bg-red-50 data-[valid=true]:border-green-700 data-[valid=true]:bg-green-50"></textarea>
+                    <p id="health_concern-counter" class="mt-1 text-sm text-slate-600">0 / 500 characters (minimum 20)</p>
+                    <p id="health_concern-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <div class="flex items-start gap-3">
+                      <input type="checkbox" id="contact_consent" name="contact_consent" required class="mt-0.5 h-5 w-5 rounded border-slate-300 text-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-red-700" />
+                      <label for="contact_consent" class="text-sm text-slate-800">I consent to HealthCore contacting me<span aria-hidden="true" class="text-red-700"> *</span></label>
+                    </div>
+                    <p id="contact_consent-error" role="alert" class="mt-1 text-sm font-medium text-red-700 empty:hidden"></p>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+              <button type="submit" class="min-h-11 rounded-md bg-teal-700 px-6 py-2.5 font-semibold text-white hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Send enquiry</button>
+              <button type="reset" class="min-h-11 rounded-md border border-slate-300 bg-white px-6 py-2.5 font-semibold text-slate-800 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700">Clear form</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-300">
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+        <div>
+          <p class="flex items-center gap-2 text-lg font-bold text-white">
+            <svg class="h-6 w-6 text-teal-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" />
+            </svg>
+            HealthCore
+          </p>
+          <address class="mt-4 space-y-2 text-sm not-italic">
+            <p>
+              General enquiries:
+              <a class="text-white underline hover:text-teal-300" href="mailto:info@healthcore.com">info@healthcore.com</a>
+            </p>
+            <p>
+              Austin HQ:
+              <a class="text-white underline hover:text-teal-300" href="tel:+15123408800">(512) 340-8800</a>
+            </p>
+            <p>
+              Miami:
+              <a class="text-white underline hover:text-teal-300" href="tel:+13055107700">(305) 510-7700</a>
+            </p>
+            <p>
+              UK (London):
+              <a class="text-white underline hover:text-teal-300" href="tel:+442079460100">+44 20 7946 0100</a>
+            </p>
+          </address>
+        </div>
+
+        <nav aria-label="Footer">
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-white">Explore</h2>
+          <ul class="mt-4 space-y-2 text-sm">
+            <li><a class="hover:text-teal-300 hover:underline" href="index.html">Home</a></li>
+            <li><a class="hover:text-teal-300 hover:underline" href="index.html#services">Services</a></li>
+            <li><a class="hover:text-teal-300 hover:underline" href="index.html#locations">Locations</a></li>
+            <li><a class="hover:text-teal-300 hover:underline" href="index.html#contact">Contact</a></li>
+            <li><a class="hover:text-teal-300 hover:underline" href="application.html" aria-current="page">Request an appointment</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="text-sm font-semibold uppercase tracking-wide text-white">Follow us</h2>
+          <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <li><a class="hover:text-teal-300 hover:underline" href="https://linkedin.com/company/healthcore" aria-label="HealthCore on LinkedIn (opens in a new tab)" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a class="hover:text-teal-300 hover:underline" href="https://facebook.com/healthcore" aria-label="HealthCore on Facebook (opens in a new tab)" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+            <li><a class="hover:text-teal-300 hover:underline" href="https://instagram.com/healthcore" aria-label="HealthCore on Instagram (opens in a new tab)" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-700">
+        <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 px-4 py-6 text-sm sm:flex-row sm:items-center sm:px-6">
+          <p>© 2025 HealthCore. All rights reserved.</p>
+          <a
+            href="#top"
+            class="rounded-md border border-slate-600 px-3 py-1.5 text-white hover:border-teal-300 hover:text-teal-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-300"
+          >
+            Back to top
+            <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <script src="validation.js" defer></script>
+  </body>
+</html>
