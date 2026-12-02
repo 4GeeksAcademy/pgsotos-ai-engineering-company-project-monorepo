@@ -40,6 +40,14 @@ npx http-server . -p 3000 -a 0.0.0.0
 
 Then open `http://localhost:3000` (landing page) and `http://localhost:3000/application.html` (enquiry form). In Codespaces, set port 3000 to **Public** in the Ports tab to get a shareable URL.
 
+### Tests
+
+The validation rules in `validation.js` have unit tests with no dependencies (Node 18+):
+
+```bash
+node --test tests/validation.rules.test.cjs
+```
+
 ---
 
 ## How to think about this monorepo
