@@ -27,6 +27,7 @@ La infraestructura de agentes ya estaba en `main` (PR #2). En esta rama se revis
   - Verificación: 17 mensajes de error idénticos al briefing, 390/768/1280 px, contraste AA, 17 pruebas unitarias de reglas, Lighthouse del formulario (móvil) 97 / 100 / 100 / 100.
   - Decisiones: nombres solo con letras (sin espacios ni guiones) por el briefing; avisos Evening según el día elegido; festivos no considerados; mensaje propio para `patient_id` (el briefing no define ninguno).
 - Infraestructura de agentes: `memory-bank/`, `AGENTS.md`, `.agents/` (rama `chore/agent-infra`).
+- Hallazgos de `/code-review` sobre el PR #3 corregidos en `fix/agent-infra-review` (2026-12-02): el flujo previo al commit cubre `validation.js`, `*.js`, `*.css` y `assets/`; los comandos de `commit-flow-check` salen de la tabla a bloques de código con `|` sin escapar (en macOS `\|` no coincidía con nada); criterios 4, 7 y 8 corregidos; los globs de las reglas listan archivos concretos en vez de `/*.html`. Los comandos se probaron con 55 casos (55 pasan).
 
 ## Siguiente
 - Etapa 3 (Entrega), tarjeta T3.1: subir la rama, abrir el PR a `main` con la URL pública de Codespaces y la captura de Lighthouse/PageSpeed, merge tras aprobación y enviar la URL del repo en la plataforma.
