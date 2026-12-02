@@ -30,7 +30,7 @@ Commit: 56aba97 feat(landing): cierra la etapa 1 con favicon, selector de idioma
 
 ## Stage 2 — Formulario
 Output: `application.html` y `validation.js` con los 16 campos del briefing, validaciones y mensajes textuales, y envío simulado.
-Commit: pending
+Commit: 652b210 feat(formulario): cierra la etapa 2 con application.html y validation.js
 
 ### To do
 
