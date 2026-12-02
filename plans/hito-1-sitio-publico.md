@@ -54,7 +54,7 @@ Commit: 652b210 feat(formulario): cierra la etapa 2 con application.html y valid
 
 ## Stage 3 — Entrega
 Output: rama publicada, PR a `main` con URL pública de Codespaces y captura de Lighthouse/PageSpeed, merge aprobado y URL del repo enviada en la plataforma.
-Commit: pending
+Commit: baf2284 docs(plans): cierra la etapa 3 y entrega el Hito 1
 
 ### To do
 
