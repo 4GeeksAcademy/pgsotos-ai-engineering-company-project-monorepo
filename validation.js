@@ -99,6 +99,15 @@
     return age >= 0 && age <= MAX_AGE ? '' : MESSAGES.date_of_birth;
   }
 
+  // Oldest date of birth that still passes dateOfBirthRule on `today` (120 years old at most).
+  // It is the day after the one that would make the patient 121, so the picker never offers
+  // less than the rule accepts (leap days included).
+  function earliestBirthDate(today) {
+    var n = dayNumber({ y: today.y - MAX_AGE - 2, m: today.m, d: Math.min(today.d, 28) });
+    while (ageOn(fromDayNumber(n), today) > MAX_AGE) n += 1;
+    return fromDayNumber(n);
+  }
+
   // local@domain with at least one dot in the domain and a TLD of 2+ letters.
   var EMAIL_LOCAL = /^[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+\/=?^_`{|}~-]+)*$/;
   var EMAIL_LABEL = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
@@ -289,6 +298,7 @@
       ageOn: ageOn,
       parseISODate: parseISODate,
       earliestPreferredDay: earliestPreferredDay,
+      earliestBirthDate: earliestBirthDate,
       eveningWarning: eveningWarning,
       healthConcernMessage: healthConcernMessage,
       dayNumber: dayNumber,
@@ -372,6 +382,13 @@
   function validateField(name) {
     var rule = RULES[name];
     if (!rule) return true;
+    // A conditional field that is not in use (hidden wrapper) is neither validated nor painted,
+    // so it cannot show up already green when it appears.
+    var first = controlsOf(name)[0];
+    if (first && first.closest('[hidden]')) {
+      clearState(name);
+      return true;
+    }
     var message = rule(valueOf(name), { values: currentValues() });
     if (message) showError(name, message);
     else showValid(name);
@@ -470,6 +487,9 @@
   // Choosing from a select or a radio group is a finished action, so it validates at once.
   // Fields whose rule reads another field are re-checked when that field changes.
   var touched = {};
+  // True while a valid submit empties the form and moves focus to the confirmation: the field
+  // that loses focus must not be validated against the now empty form.
+  var submitting = false;
   var DEPENDENTS = { date_of_birth: ['service_type'] };
 
   function revalidateDependents(name) {
@@ -483,6 +503,7 @@
     var isGroup = controls[0].type === 'radio';
     var immediate = isGroup || controls[0].tagName === 'SELECT' || controls[0].type === 'checkbox';
     var onLeave = function () {
+      if (submitting) return;
       touched[name] = true;
       validateField(name);
       revalidateDependents(name);
@@ -523,7 +544,7 @@
     var today = localToday();
     var dob = form.elements.date_of_birth;
     dob.max = isoOf(today);
-    dob.min = isoOf({ y: today.y - MAX_AGE, m: today.m, d: today.d });
+    dob.min = isoOf(earliestBirthDate(today));
     var preferred = form.elements.preferred_date;
     preferred.min = isoOf(fromDayNumber(earliestPreferredDay(today)));
     preferred.max = isoOf(fromDayNumber(dayNumber(today) + MAX_DAYS_AHEAD));
@@ -563,11 +584,10 @@
 
     wrapper.hidden = !visible;
     input.required = visible && target.required;
-    if (!visible) {
-      input.value = '';
-      delete touched[target.input];
-      clearState(target.input);
-    }
+    // Showing or hiding starts the field from scratch: empty, untouched, no state.
+    if (!visible) input.value = '';
+    delete touched[target.input];
+    clearState(target.input);
 
     var marks = wrapper.querySelectorAll('[data-required-mark]');
     for (var i = 0; i < marks.length; i++) marks[i].hidden = !input.required;
@@ -616,8 +636,11 @@
     clearSummary();
     // Simulated submission: nothing is sent. The form is emptied so no personal data stays
     // on screen, then the confirmation is shown.
+    submitting = true;
     form.reset();
     showSuccess();
+    touched = {};
+    submitting = false;
   });
 
   // Starting a new enquiry (typing or choosing anything) removes the previous confirmation.

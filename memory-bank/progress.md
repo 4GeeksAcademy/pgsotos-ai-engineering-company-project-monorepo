@@ -26,6 +26,7 @@ La infraestructura de agentes ya estaba en `main` (PR #2). En esta rama se revis
   - `validation.js`: reglas por campo y cruzadas (Paediatric, Evening vs horario de sede, seguro, `patient_id`, motivo con contador, consentimiento), tiempo real, `aria-invalid` + `aria-describedby` + `role="alert"`, resumen de errores y envío simulado.
   - Verificación: 17 mensajes de error idénticos al briefing, 390/768/1280 px, contraste AA, 17 pruebas unitarias de reglas, Lighthouse del formulario (móvil) 97 / 100 / 100 / 100.
   - Decisiones: nombres solo con letras (sin espacios ni guiones) por el briefing; avisos Evening según el día elegido; festivos no considerados; mensaje propio para `patient_id` (el briefing no define ninguno).
+- Hallazgos de `/code-review` sobre el sitio (PR #4) corregidos en `fix/form-review-findings` (2026-12-02): con Enter desde un campo de texto ya no salen errores sobre el formulario vacío tras el éxito; los campos condicionales de seguro ya no aparecen en verde; el menú móvil se cierra al elegir un enlace, con Escape o al pulsar fuera (`assets/js/menu.js`); el selector de fecha de nacimiento ofrece exactamente lo que acepta la regla; comentario obsoleto eliminado. Pruebas unitarias en `tests/` (18 pasan). Lighthouse final (móvil): landing 95 / 100 / 100 / 100, formulario 92 / 100 / 100 / 100.
 - Infraestructura de agentes: `memory-bank/`, `AGENTS.md`, `.agents/` (rama `chore/agent-infra`).
 
 ## Siguiente
