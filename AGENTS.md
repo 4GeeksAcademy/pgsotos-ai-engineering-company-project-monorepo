@@ -11,8 +11,8 @@ Lee, en este orden:
 Después lee `BRIEFING.md` (única fuente de verdad de contenido y campos).
 
 ## Flujo OBLIGATORIO antes de cada commit
-1. Verificar los cambios contra `BRIEFING.md` (textos, datos, campos) cuando tocan contenido o HTML.
-2. Si hay HTML, probar en navegador a 390, 768 y 1280 px y revisar que la consola no tenga errores.
+1. Verificar los cambios contra `BRIEFING.md` (textos, datos, campos, mensajes) cuando tocan contenido, HTML o `validation.js`.
+2. Si cambia algo que se ve o cómo se comporta (`*.html`, `*.js`, `*.css` o `assets/`), probar en navegador a 390, 768 y 1280 px y revisar que la consola no tenga errores.
 3. Actualizar `memory-bank/progress.md`.
 4. Commit en Conventional Commits, en español, con cuerpo Propósito / Objetivos / Resumen de cambios.
 5. Abrir PR (nunca push directo a `main`).
@@ -39,7 +39,7 @@ La skill `commit-flow-check` ejecuta y reporta estos pasos sobre los cambios en 
 ## Cuándo detenerte y preguntar
 - Falta un dato que el briefing no da.
 - El cambio tocaría un archivo de la lista de arriba.
-- El código nuevo no encaja en `uis/` ni en `services/`.
+- El código nuevo no encaja en ninguna ruta de `.agents/rules/code-placement.md`.
 - El briefing y la tarea se contradicen.
 
 ## Reglas y skills

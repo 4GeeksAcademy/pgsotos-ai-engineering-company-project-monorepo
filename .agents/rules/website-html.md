@@ -2,13 +2,14 @@
 name: website-html
 alcance: POR PATRÓN
 globs:
-  - "/*.html"
+  - "index.html"
+  - "application.html"
   - "uis/website/**/*.html"
 ---
 
 # HTML del sitio público
 
-Alcance: POR PATRÓN. Aplica a `/*.html` en la raíz y a `uis/website/**/*.html`.
+Alcance: POR PATRÓN. Aplica a `index.html` y `application.html` en la raíz (excepción del Hito 1, ver `memory-bank/techContext.md`) y a `uis/website/**/*.html`.
 
 - HTML5 semántico (`header`, `nav`, `main`, `section`, `footer`).
 - Un solo `h1` por página.
