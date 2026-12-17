@@ -7,6 +7,12 @@ La infraestructura de agentes ya estaba en `main` (PR #2). En esta rama se revis
 - [x] Etapa 3, reglas de `.agents/`: nueva regla `code-placement` (por patrón) con dónde va el código de `/uis`, `/services`, `/agents` y `/skills`.
 - [x] Etapa 4, skills: nueva skill `commit-flow-check` (objetivo único, inputs y 9 criterios verificables). Sus comandos se probaron con casos que pasan y casos que fallan.
 
+## Backend: propuesta de arquitectura (rama `docs/backend-architecture-proposal`)
+- Documento `docs/ARCHITECTURE_PROPOSAL.md` (inglés, sin código): arquitectura en capas como monolito modular por dominio (`clinics`, `enquiries`, `auth`, `health`), un solo servicio FastAPI en `services/healthcore-api/` (aún no creado), routers bajo `/api/v1`, frontends separados (`uis/website`, `uis/backoffice`), CORS con orígenes explícitos y variables de entorno.
+- Investigación citada en el documento: FastAPI (Bigger Applications, CORS, Settings), plantilla oficial `full-stack-fastapi-template` y MDN.
+- Preguntas abiertas registradas en el documento: normativa de datos de salud, roles del personal, clínicas del Reino Unido, idiomas y base de datos inicial.
+- El enunciado habla de cuatro hitos completados; el repo solo tiene el Hito 1 en `main`. No bloquea: el documento se basa en `BRIEFING.md`.
+
 ## Hecho
 - Briefing agregado al repo.
 - `AGENTS.md` y `.gitignore` (PR #1 mergeado).
